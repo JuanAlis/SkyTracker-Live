@@ -16,7 +16,7 @@ export async function getPlanesByContinent(region) {
     console.log(`Buscando aviones en lat: ${coords.lat}, lon: ${coords.lon}...`);
     
     // URL directa a la API oficial (CERO proxies, vamos directos a la fuente)
-    const url = `https://api.adsb.lol/v2/lat/${coords.lat}/lon/${coords.lon}/dist/250`;
+    const url = `/proxy-radar/lat/${coords.lat}/lon/${coords.lon}/dist/250`;
     
     // Hago la peticion
     const response = await fetch(url);
@@ -44,7 +44,7 @@ export async function getPlaneDetails(hexCode) {
     console.log(`Buscando detalles para el avión: ${hexCode}...`);
     
     // Esta es la URL de la segunda API que me pasaste en la documentación
-    const url = `https://api.adsbdb.com/v0/aircraft/${hexCode}`;
+    const url = `/proxy-detalles/${hexCode}`;
     
     const response = await fetch(url);
     
