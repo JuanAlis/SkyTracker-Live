@@ -1,0 +1,15 @@
+# netlify.toml
+
+# Regla para la API del radar (aviones en vivo)
+[[redirects]]
+  from = "/proxy-radar/*"
+  to = "https://api.adsb.lol/v2/*"
+  status = 200
+  force = true
+
+# Regla para la API del diccionario (detalles del avión)
+[[redirects]]
+  from = "/proxy-detalles/*"
+  to = "https://api.adsbdb.com/v0/aircraft/*"
+  status = 200
+  force = true
