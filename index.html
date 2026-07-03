@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radar de Aviones</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link href="https://unpkg.com/maplibre-gl@3.x/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@3.x/dist/maplibre-gl.js"></script>
+
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans flex flex-col min-h-screen">
+
+  <header class="bg-blue-600 text-white p-8 shadow-md">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl font-bold mb-4">Radar de Vuelos en Tiempo Real</h1>
+      <p class="text-lg text-blue-100">
+        Un proyecto creado para practicar el consumo de APIs (adsb.lol y ADSBDB), 
+        asincronía en JavaScript y el manejo de mapas interactivos con MapLibre.
+      </p>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-6xl mx-auto w-full p-4 md:p-8">
+
+    <section class="mb-8">
+      <h2 class="text-xl font-semibold mb-4 text-center">Selecciona una zona para escanear aviones:</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="continent-buttons">
+        <button class="bg-white border-2 border-blue-500 text-blue-600 font-bold py-3 px-4 rounded-lg hover:bg-blue-500 hover:text-white transition shadow-sm" data-region="europe">
+          Europa
+        </button>
+        <button class="bg-white border-2 border-blue-500 text-blue-600 font-bold py-3 px-4 rounded-lg hover:bg-blue-500 hover:text-white transition shadow-sm" data-region="namerica">
+          Norteamérica
+        </button>
+        <button class="bg-white border-2 border-blue-500 text-blue-600 font-bold py-3 px-4 rounded-lg hover:bg-blue-500 hover:text-white transition shadow-sm" data-region="samerica">
+          Sudamérica
+        </button>
+        <button class="bg-white border-2 border-blue-500 text-blue-600 font-bold py-3 px-4 rounded-lg hover:bg-blue-500 hover:text-white transition shadow-sm" data-region="asia">
+          Asia
+        </button>
+      </div>
+    </section>
+
+   <section class="bg-white p-4 rounded-xl shadow-lg border border-gray-200">
+      
+      <div class="relative w-full h-[500px]">
+        
+        <div id="map-overlay" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-gray-100 rounded-lg">
+          <span class="text-4xl mb-2">📡</span>
+          <p id="overlay-text" class="text-xl font-bold text-gray-600">Selecciona una zona para escanear</p>
+        </div>
+
+        <div id="map" class="w-full h-full bg-gray-200 rounded-lg"></div>
+        
+      </div>
+      
+    </section>
+
+  </main>
+
+  <div id="plane-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 relative">
+      
+      <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 text-2xl font-bold transition">
+        &times;
+      </button>
+
+      <h3 class="text-2xl font-bold text-blue-600 mb-4 border-b-2 border-gray-100 pb-2">Información del Avión</h3>
+      
+      <div id="modal-content" class="text-gray-700 space-y-3">
+        <p class="text-center text-gray-500 animate-pulse">Cargando datos de la base de datos... ⏳</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <footer class="bg-gray-800 text-white p-8 mt-8">
+    <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between">
+      <div class="text-center md:text-left mb-4 md:mb-0">
+        <h3 class="text-xl font-bold">Juan Alís</h3>
+        <p class="text-gray-400">Junior Frontend Developer</p>
+      </div>
+      <div class="flex gap-4">
+        <a href="https://github.com/JuanAlis" target="blank" class="hover:text-blue-400 transition">GitHub</a>
+        <a href="https://www.linkedin.com/in/juan-al%C3%ADs-1309aa345/" target="blank" class="hover:text-blue-400 transition">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <script type="module" src="main.js"></script>
+
+</body>
+</html>
+
