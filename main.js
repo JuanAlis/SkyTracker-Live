@@ -150,7 +150,7 @@ continentButtons.forEach((button) => {
     await updateRadar();
     
     // Le digo a JS que repita la funcion cada 10 segundos (10000 ms)
-    currentRefreshInterval = setInterval(updateRadar, 10000);
+    currentRefreshInterval = setInterval(updateRadar, 20000);
 
   });
 });
