@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Memoria del Proyecto Final</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans p-4 md:p-10">
+
+    <article class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-xl shadow-lg">
+
+        <header class="flex flex-col justify-center min-h-[50vh] border-b-4 border-blue-600 pb-10 mb-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight mb-4">Memoria del Proyecto:<br>SkyTracker Live</h1>
+            <h2 class="text-2xl text-blue-500 font-medium mb-12">Aplicación Web de Monitorización de Tráfico Aéreo en Tiempo Real</h2>
+            <p class="text-lg text-slate-600 mb-2"><strong>Desarrollo Front-End y Consumo de APIs</strong></p>
+            <p class="text-lg text-slate-600 mb-8">Proyecto Final</p>
+            
+            <div>
+                <a href="index.html" class="inline-block bg-blue-100 hover:bg-blue-200 text-blue-800 font-semibold py-2 px-4 rounded-lg transition duration-200">
+                    &larr; Volver al Radar en vivo
+                </a>
+            </div>
+        </header>
+
+        <div class="space-y-6 text-lg leading-relaxed text-justify">
+            
+            <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-blue-600 pl-4 mt-10 mb-4">1. Necesidad que resuelve la aplicación</h2>
+            <p>Normalmente, ver aviones en tiempo real en un mapa es algo que ofrecen plataformas comerciales (como FlightRadar24). El problema es que muchas de estas webs te piden pagar una suscripción para ver datos interesantes o están llenas de anuncios que molestan al navegar.</p>
+            <p>Creé <strong>SkyTracker Live</strong> para solucionar esto ofreciendo una alternativa gratuita, rápida y visualmente limpia. Es una web donde cualquier persona puede entrar y ver por dónde van los aviones al momento, gracias a que utiliza datos públicos enviados por voluntarios que tienen antenas en sus casas.</p>
+
+            <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-blue-600 pl-4 mt-10 mb-4">2. Funcionamiento a nivel de usuario</h2>
+            <p>He diseñado la web para que sea muy fácil de entender desde el primer segundo:</p>
+            <ul class="list-disc pl-8 space-y-2">
+                <li><strong>Inicio sencillo:</strong> Al entrar, ves un mapa del mundo y unos botones laterales. No hay menús complicados.</li>
+                <li><strong>Viaje por el mapa:</strong> Cuando haces clic en un continente (como Europa o Sudamérica), el mapa vuela solo hasta allí y empiezan a aparecer los aviones de esa zona.</li>
+                <li><strong>Datos en vivo:</strong> No hace falta recargar la página. Cada 10 segundos la web busca datos nuevos y mueve los iconos de los aviones. Además, los iconos apuntan hacia donde está volando el avión de verdad.</li>
+                <li><strong>Detalles al hacer clic:</strong> Si te da curiosidad un avión en concreto, lo tocas y se abre una ventanita diciéndote qué modelo de avión es, de qué aerolínea, a qué altura va y su velocidad.</li>
+            </ul>
+
+            <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-blue-600 pl-4 mt-10 mb-4">3. APIs utilizadas e información proporcionada</h2>
+            <p>Para conseguir toda esta información, he tenido que conectar dos APIs diferentes usando peticiones asíncronas con <code class="bg-slate-200 text-red-700 px-2 py-0.5 rounded text-sm font-mono">fetch</code>:</p>
+            
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 my-6 space-y-4">
+                <div>
+                    <strong class="block text-blue-900 mb-1">1. La API del Radar (api.adsb.lol):</strong>
+                    <p class="text-base text-blue-950">Es la que me da las coordenadas. Le digo al servidor "dame los aviones que hay a 250 millas de este punto". Me devuelve una lista con la latitud, longitud, dirección y un código único (código <code class="bg-blue-200 text-red-700 px-1 py-0.5 rounded text-sm font-mono">hex</code>) de cada avión.</p>
+                </div>
+                <div>
+                    <strong class="block text-blue-900 mb-1">2. La API del Diccionario (api.adsbdb.com):</strong>
+                    <p class="text-base text-blue-950">Como la primera API no me dice la aerolínea, uso esta segunda. Cuando el usuario hace clic en un avión, cojo su código <code class="bg-blue-200 text-red-700 px-1 py-0.5 rounded text-sm font-mono">hex</code> y se lo pregunto a esta API. Ella me responde con el texto: "Es un Boeing 737 de Ryanair".</p>
+                </div>
+            </div>
+
+            <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-blue-600 pl-4 mt-10 mb-4">4. Usuarios previstos</h2>
+            <p>He pensado esta web para tres tipos de personas:</p>
+            <ul class="list-disc pl-8 space-y-2">
+                <li><strong>Aficionados a los aviones:</strong> Gente a la que le gusta mirar al cielo, ver un avión y entrar al móvil rápido para saber de qué compañía es o a dónde va.</li>
+                <li><strong>Familiares esperando un vuelo:</strong> Personas normales que quieren ver de forma fácil si el avión de un amigo o familiar ya está llegando a su ciudad.</li>
+                <li><strong>Otros estudiantes de programación:</strong> Como ejemplo de un proyecto real sobre cómo juntar mapas interactivos con llamadas a varias APIs a la vez.</li>
+            </ul>
+
+            <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-blue-600 pl-4 mt-10 mb-4">5. Tecnologías empleadas</h2>
+            <p>He querido hacer el proyecto usando <em>Vanilla JavaScript</em> (código nativo) en lugar de usar frameworks como React, para practicar bien las bases y que la web cargue muy rápido:</p>
+            <ul class="list-disc pl-8 space-y-2">
+                <li><strong>HTML5 y CSS (Tailwind):</strong> Usé Tailwind CSS para maquetar todo rápidamente y que se vea moderno y responsive sin tener que escribir miles de líneas de CSS a mano.</li>
+                <li><strong>JavaScript Puro:</strong> Usando promesas (<code class="bg-slate-200 text-red-700 px-2 py-0.5 rounded text-sm font-mono">async/await</code>) para esperar a que lleguen los datos de las APIs sin bloquear la página.</li>
+                <li><strong>MapLibre GL JS:</strong> Es la librería gratuita que elegí para poner el mapa de fondo y poder dibujar encima los marcadores de los aviones.</li>
+            </ul>
+
+            <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-blue-600 pl-4 mt-10 mb-4">6. Dificultades encontradas y soluciones</h2>
+            <p>Durante el desarrollo me encontré con varios problemas que tuve que ir arreglando:</p>
+            <ul class="list-disc pl-8 space-y-2">
+                <li><strong>El error de CORS:</strong> Al principio, el navegador me bloqueaba las peticiones a la API por seguridad. Intenté usar proxies gratuitos de internet pero se colgaban mucho. Al final, lo solucioné configurando Netlify (donde subí la web) para que hiciera de puente usando un archivo <code class="bg-slate-200 text-red-700 px-2 py-0.5 rounded text-sm font-mono">netlify.toml</code>.</li>
+                <li><strong>Problemas al hacer clic:</strong> Al pinchar en un avión, el mapa pensaba que estaba haciendo clic en el fondo y no abría la ventana de información. Lo arreglé usando <code class="bg-slate-200 text-red-700 px-2 py-0.5 rounded text-sm font-mono">event.stopPropagation()</code> en el código del avión para que el mapa ignorase ese clic.</li>
+            </ul>
+            
+            <div class="mt-8 bg-slate-50 border-l-4 border-slate-400 p-6 rounded-r-lg shadow-sm">
+                <h4 class="font-bold text-slate-800 mb-2">🛠️ Metodología y Recursos de Apoyo</h4>
+                <p class="text-base text-slate-700">
+                    Para resolver estos fallos y programar la web, <strong>busqué</strong> mucha información en la documentación de <strong>MDN Web Docs</strong> (para entender bien cómo funciona <code class="bg-slate-200 text-red-700 px-1 py-0.5 rounded text-sm font-mono">fetch</code>) y leí soluciones de otros programadores en <strong>Stack Overflow</strong>. Además, cuando me atascaba en errores muy raros que no entendía, <strong>utilicé</strong> Inteligencia Artificial para pedirle que me explicara por qué fallaba mi código y así poder entender la solución antes de aplicarla.
+                </p>
+            </div>
+
+            <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-blue-600 pl-4 mt-10 mb-4">7. Errores o carencias actuales</h2>
+            <p>Como la web usa datos gratuitos y de voluntarios, tiene un par de puntos débiles normales:</p>
+            <ul class="list-disc pl-8 space-y-2">
+                <li><strong>Zonas sin aviones:</strong> En lugares como el centro del océano o en muchas partes de Sudamérica casi no se ven aviones. Esto pasa porque ahí no hay tanta gente con antenas puestas en sus tejados.</li>
+                <li><strong>Datos bloqueados:</strong> A veces haces clic en un jet privado o un avión militar y la segunda API no tiene sus datos registrados. Hice que la web no se rompa cuando pase esto, simplemente muestra el mensaje "Información no disponible".</li>
+            </ul>
+
+            <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-blue-600 pl-4 mt-10 mb-4">8. Propuestas de mejora para el futuro</h2>
+            <p>Si sigo ampliando este proyecto más adelante, me gustaría añadirle estas cosas:</p>
+            <ul class="list-disc pl-8 space-y-2">
+                <li><strong>Un buscador:</strong> Una barra arriba donde puedas escribir el número de un vuelo y el mapa te lleve directo a ese avión.</li>
+                <li><strong>Dibujar la ruta:</strong> Que el mapa guarde por dónde ha pasado el avión en los últimos minutos y dibuje una línea de color detrás de él.</li>
+                <li><strong>Filtros:</strong> Poner un botón para poder esconder las avionetas pequeñas y ver solo los aviones de pasajeros grandes.</li>
+            </ul>
+
+        </div>
+    </article>
+
+</body>
+</html>
